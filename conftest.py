@@ -6,3 +6,6 @@ from src.main.api.fixtures.db_fixtures import *
 from src.main.api.fixtures.funded_accounts_fixture import *
 from src.main.api.fixtures.credit_user_fixture import *
 from src.main.api.fixtures.credit_account_fixture import *
+from src.main.api.fixtures.user_with_account_fixture import *
+from src.main.api.fixtures.user_with_credit_account_fixture import *
+from src.main.api.fixtures.account_amount_month_fixture import *

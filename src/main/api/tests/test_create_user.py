@@ -18,12 +18,12 @@ class TestCreateUser:
                                db_session: Session):
         response = api_manager.admin_steps.create_user(create_user_request)
 
-        assert create_user_request.username == response.username
-        assert create_user_request.role == response.role
+        assert create_user_request.username == response.username, "Имя пользователся не совпадает с ответом от сервера"
+        assert create_user_request.role == response.role, "Роль пользователся не совпадает с ответом от сервера"
 
         user_from_db = UserCrudDb.get_user_by_username(db_session, create_user_request.username)
         assert user_from_db is not None, "Созданного пользователя нет в БД"
-        assert user_from_db.username == create_user_request.username
+        assert user_from_db.username == create_user_request.username, "Имя пользователся не совпадает с ответом от БД"
 
     # негативыне тесты
     @pytest.mark.parametrize(
